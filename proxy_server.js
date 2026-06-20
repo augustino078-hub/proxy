@@ -26,6 +26,10 @@ app.get("/playtime/:userId", (req, res) => {
     });
 });
 
-app.listen(PORT, () => {
-    console.log(`Proxy running on port ${PORT}`);
-});
+if (require.main === module) {
+    app.listen(PORT, () => {
+        console.log(`Proxy running on port ${PORT}`);
+    });
+}
+
+module.exports = app;
